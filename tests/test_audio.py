@@ -15,7 +15,7 @@ from unittest import mock
 
 import numpy as np
 
-from ozv.audio import (
+from voice_over.audio import (
     AudioError,
     AudioPlaybackError,
     SUPPORTED_PLAYERS,
@@ -86,7 +86,7 @@ class TestAudioOutputs(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 write_audio_file(bad_out, failing_chunks(), 48000)
             self.assertFalse(bad_out.exists())
-            leftovers = list(Path(tmp).glob(".ozv_*"))
+            leftovers = list(Path(tmp).glob(".voice-over_*"))
             self.assertEqual(leftovers, [])
 
     def test_write_audio_file_flac(self) -> None:
@@ -133,7 +133,7 @@ class TestAudioOutputs(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_player_command("unknown_player", 48000)
 
-        with mock.patch("ozv.audio.shutil.which", return_value=None):
+        with mock.patch("voice_over.audio.shutil.which", return_value=None):
             with self.assertRaises(AudioPlaybackError):
                 find_audio_player("auto", 48000)
 
@@ -165,7 +165,7 @@ class TestAudioOutputs(unittest.TestCase):
             try:
                 chunks = [b"\x00" * 32768 for _ in range(8)]
                 with mock.patch(
-                    "ozv.audio.find_audio_player",
+                    "voice_over.audio.find_audio_player",
                     return_value=("noisy", [sys.executable, "-c", noisy_script]),
                 ):
                     stream_to_player(chunks, 48000)
@@ -185,7 +185,7 @@ class TestAudioOutputs(unittest.TestCase):
             raise RuntimeError("mid-stream boom")
 
         with mock.patch(
-            "ozv.audio.find_audio_player",
+            "voice_over.audio.find_audio_player",
             return_value=("pycat", [sys.executable, "-c", "import sys; sys.stdin.buffer.read()"]),
         ):
             with warnings.catch_warnings(record=True) as caught:

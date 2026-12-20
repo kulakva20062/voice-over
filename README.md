@@ -4,7 +4,7 @@
 
 ## Особенности
 
-- **Полная автономность:** при первом запуске утилита сама скачивает модель (`v5_ru.pt`) в собственную изолированную директорию `./models` (или путь из `--model-dir` / `OZV_MODEL_DIR`), не используя сторонние копии и кэши на компьютере. Все последующие запуски работают полностью офлайн (`--offline` гарантирует отсутствие сетевых запросов).
+- **Полная автономность:** при первом запуске утилита сама скачивает модель (`v5_ru.pt`) в собственную изолированную директорию `./models` (или путь из `--model-dir` / `VOICE_OVER_MODEL_DIR`), не используя сторонние копии и кэши на компьютере. Все последующие запуски работают полностью офлайн (`--offline` гарантирует отсутствие сетевых запросов).
 - **Вывод в файл или в поток звука (`--mode file | stream`):**
   - `--mode file` — сохранение в `.wav` (а также `.flac`/`.ogg` при наличии `soundfile`).
   - `--mode stream` — потоковое воспроизведение в реальном времени в системный аудиопоток (`paplay`, `play`, `aplay`, `pw-play`, `ffplay`) или бинарный аудиопоток в `stdout` (`--stream-to stdout` / `--stdout`, форматы `wav` и `pcm`).
@@ -14,24 +14,24 @@
 
 ```bash
 # Предварительно скачать модель (опционально — иначе скачается автоматически при первом запуске)
-python3 ozv.py --download-only
+python3 voice-over.py --download-only
 
 # Озвучить напрямую в поток звука (динамики)
-python3 ozv.py --mode stream "Привет! Это автономная озвучка приятным женским голосом."
+python3 voice-over.py --mode stream "Привет! Это автономная озвучка приятным женским голосом."
 
 # Сохранить в WAV-файл
-python3 ozv.py --mode file -o hello.wav "Привет! Сегодня 20 декабря 2026 года, на улице -5°C."
+python3 voice-over.py --mode file -o hello.wav "Привет! Сегодня 20 декабря 2026 года, на улице -5°C."
 
 # Вывести аудиопоток (WAV) в stdout
-python3 ozv.py --mode stream --stream-to stdout "Потоковый вывод звука." > stream.wav
+python3 voice-over.py --mode stream --stream-to stdout "Потоковый вывод звука." > stream.wav
 
 # Вывести сырой PCM (s16le, 48000 Гц, моно) в stdout и передать в плеер
-python3 ozv.py --mode stream --stream-to stdout --stream-format pcm "Поток без задержек." \
+python3 voice-over.py --mode stream --stream-to stdout --stream-format pcm "Поток без задержек." \
   | paplay --raw --rate=48000 --channels=1 --format=s16le
 
 # Прочитать текст из stdin или файла в строгом офлайн-режиме
-echo "Работаю полностью без интернета." | python3 ozv.py --offline --mode file -o offline.wav
-python3 ozv.py --offline -i article.txt --mode file -o article.wav
+echo "Работаю полностью без интернета." | python3 voice-over.py --offline --mode file -o offline.wav
+python3 voice-over.py --offline -i article.txt --mode file -o article.wav
 ```
 
 ## Основные флаги

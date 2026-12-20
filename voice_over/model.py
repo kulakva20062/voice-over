@@ -44,7 +44,7 @@ MODEL_REGISTRY: dict[str, dict[str, str]] = {
 }
 
 _CONTENT_RANGE_RE = re.compile(r"^bytes\s+(\d+)-(\d+)/(\d+|\*)$")
-_USER_AGENT = "ozv-tts/0.1.0"
+_USER_AGENT = "voice-over-tts/0.1.0"
 _THREAD_LOCKS_GUARD = threading.Lock()
 _THREAD_LOCKS: dict[Path, threading.Lock] = {}
 
@@ -90,18 +90,18 @@ class ModelDownloadError(ModelError):
 
 
 def get_default_model_dir() -> Path:
-    """Return the isolated local directory where ozv stores its own models.
+    """Return the isolated local directory where voice-over stores its own models.
 
     Never reads from external caches such as ~/.cache/torch or ~/.cache/huggingface.
     """
-    env_dir = os.environ.get("OZV_MODEL_DIR")
+    env_dir = os.environ.get("VOICE_OVER_MODEL_DIR")
     if env_dir:
         return Path(env_dir).expanduser().resolve()
 
     project_root = Path(__file__).resolve().parent.parent
     is_source_checkout = (
         (project_root / "pyproject.toml").is_file()
-        or (project_root / "ozv.py").is_file()
+        or (project_root / "voice-over.py").is_file()
     )
     if is_source_checkout:
         candidate = project_root / "models"
@@ -113,7 +113,7 @@ def get_default_model_dir() -> Path:
 
     xdg_data = os.environ.get("XDG_DATA_HOME")
     base = Path(xdg_data).expanduser() if xdg_data else Path.home() / ".local" / "share"
-    return (base / "ozv" / "models").resolve()
+    return (base / "voice-over" / "models").resolve()
 
 
 def get_model_spec(model_name: str) -> dict[str, str]:
@@ -336,7 +336,7 @@ def ensure_model(
     progress_stream: TextIO | None = None,
     url_override: str | None = None,
 ) -> Path:
-    """Ensure the requested Silero TTS model exists locally in ozv's isolated directory."""
+    """Ensure the requested Silero TTS model exists locally in voice-over's isolated directory."""
     spec = get_model_spec(model_name)
     target_dir = Path(model_dir).expanduser().resolve() if model_dir is not None else get_default_model_dir()
     dest_path = target_dir / spec["filename"]

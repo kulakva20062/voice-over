@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ozv"
+name = "voice-over"
 version = "0.1.0"
 description = "Autonomous Russian text-to-speech CLI utility using Silero TTS female voices"
 readme = "README.md"
@@ -17,7 +17,7 @@ dependencies = [
 extra-formats = ["soundfile"]
 
 [project.scripts]
-ozv = "ozv.cli:main"
+voice-over = "voice_over.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["ozv*"]
+include = ["voice_over*"]

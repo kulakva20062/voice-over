@@ -1,4 +1,4 @@
-"""ozv — autonomous Russian text-to-speech mini-utility using Silero TTS."""
+"""voice-over — autonomous Russian text-to-speech mini-utility using Silero TTS."""
 
 from .audio import (
     AudioError,

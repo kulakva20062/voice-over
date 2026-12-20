@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-from ozv.model import (
+from voice_over.model import (
     DEFAULT_MODEL_NAME,
     MODEL_REGISTRY,
     ModelDownloadError,
@@ -224,27 +224,27 @@ class TestModelManagement(unittest.TestCase):
 
     def test_env_model_dir_isolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            with mock.patch.dict(os.environ, {"OZV_MODEL_DIR": tmp}):
+            with mock.patch.dict(os.environ, {"VOICE_OVER_MODEL_DIR": tmp}):
                 self.assertEqual(get_default_model_dir(), Path(tmp).resolve())
 
     def test_installed_site_packages_does_not_pollute_site_packages(self) -> None:
-        import ozv.model as model_mod
+        import voice_over.model as model_mod
 
         with tempfile.TemporaryDirectory() as tmp:
-            fake_sp_file = Path(tmp) / "venv" / "lib" / "python3.12" / "site-packages" / "ozv" / "model.py"
+            fake_sp_file = Path(tmp) / "venv" / "lib" / "python3.12" / "site-packages" / "voice_over" / "model.py"
             fake_sp_file.parent.mkdir(parents=True)
             fake_sp_file.touch()
             xdg_tmp = Path(tmp) / "xdg_data"
             with mock.patch.object(model_mod, "__file__", str(fake_sp_file)):
                 with mock.patch.dict(os.environ, {"XDG_DATA_HOME": str(xdg_tmp)}, clear=False):
-                    prev = os.environ.pop("OZV_MODEL_DIR", None)
+                    prev = os.environ.pop("VOICE_OVER_MODEL_DIR", None)
                     try:
                         resolved = get_default_model_dir()
                     finally:
                         if prev is not None:
-                            os.environ["OZV_MODEL_DIR"] = prev
+                            os.environ["VOICE_OVER_MODEL_DIR"] = prev
             self.assertNotIn("site-packages", str(resolved))
-            self.assertEqual(resolved, (xdg_tmp / "ozv" / "models").resolve())
+            self.assertEqual(resolved, (xdg_tmp / "voice-over" / "models").resolve())
 
     def test_concurrent_downloads_serialize_to_single_request(self) -> None:
         payload = _make_fake_model_bytes(payload_size=128 * 1024)

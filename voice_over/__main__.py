@@ -1,4 +1,4 @@
-"""Allow running the package via `python3 -m ozv`."""
+"""Allow running the package via `python3 -m voice_over`."""
 
 from __future__ import annotations
 

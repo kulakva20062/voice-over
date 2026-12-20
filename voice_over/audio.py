@@ -88,7 +88,7 @@ def write_audio_file(
     suffix = path.suffix.lower() or ".wav"
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp_name = tempfile.mkstemp(prefix=".ozv_", suffix=suffix, dir=str(path.parent))
+        fd, tmp_name = tempfile.mkstemp(prefix=".voice-over_", suffix=suffix, dir=str(path.parent))
         os.close(fd)
     except OSError as exc:
         raise AudioError(f"Cannot create output file '{path}': {exc}") from exc

@@ -13,15 +13,15 @@ from pathlib import Path
 
 import numpy as np
 
-from ozv.cli import main as cli_main
-from ozv.model import (
+from voice_over.cli import main as cli_main
+from voice_over.model import (
     DEFAULT_MODEL_NAME,
     get_default_model_dir,
     get_model_spec,
     load_model,
     validate_model_file,
 )
-from ozv.synthesizer import Synthesizer
+from voice_over.synthesizer import Synthesizer
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LOCAL_MODEL_DIR = get_default_model_dir()
@@ -218,7 +218,7 @@ class TestCLIIntegration(unittest.TestCase):
 
             # 1. --download-only with existing local model
             dl = subprocess.run(
-                [sys.executable, str(PROJECT_ROOT / "ozv.py"), "--offline", "--download-only"],
+                [sys.executable, str(PROJECT_ROOT / "voice-over.py"), "--offline", "--download-only"],
                 capture_output=True,
                 timeout=30,
             )
@@ -230,7 +230,7 @@ class TestCLIIntegration(unittest.TestCase):
             r_file = subprocess.run(
                 [
                     sys.executable,
-                    str(PROJECT_ROOT / "ozv.py"),
+                    str(PROJECT_ROOT / "voice-over.py"),
                     "--offline",
                     "--mode",
                     "file",
@@ -255,7 +255,7 @@ class TestCLIIntegration(unittest.TestCase):
             r_wav = subprocess.run(
                 [
                     sys.executable,
-                    str(PROJECT_ROOT / "ozv.py"),
+                    str(PROJECT_ROOT / "voice-over.py"),
                     "--offline",
                     "--mode",
                     "stream",
@@ -279,7 +279,7 @@ class TestCLIIntegration(unittest.TestCase):
             r_pcm = subprocess.run(
                 [
                     sys.executable,
-                    str(PROJECT_ROOT / "ozv.py"),
+                    str(PROJECT_ROOT / "voice-over.py"),
                     "--offline",
                     "--mode",
                     "stream",

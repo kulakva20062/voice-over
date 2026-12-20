@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from ozv.normalize import (
+from voice_over.normalize import (
     chunk_text,
     has_speakable_text,
     int_to_russian,

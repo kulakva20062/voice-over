@@ -1,4 +1,4 @@
-"""Command-line interface for the ozv autonomous Russian TTS utility."""
+"""Command-line interface for the voice-over autonomous Russian TTS utility."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from .synthesizer import Synthesizer
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="ozv",
+        prog="voice-over",
         description=(
             "Автономная утилита озвучки русского текста приятным женским голосом "
             "(Silero TTS v5, по умолчанию голос xenia)."
@@ -137,7 +137,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="DIR",
         help=(
             "Собственная директория хранения скачанной модели "
-            "(по умолчанию ./models или переменная OZV_MODEL_DIR)."
+            "(по умолчанию ./models или переменная VOICE_OVER_MODEL_DIR)."
         ),
     )
     model_group.add_argument(
